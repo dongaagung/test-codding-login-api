@@ -96,6 +96,19 @@ com.example.loginapi
 
 ## Testing
 
+### With Postman
+
+1. Start the app: `./mvnw spring-boot:run`.
+2. In Postman, choose **Import** and select `postman/login-api.postman_collection.json`.
+3. To run every check, open the collection, choose **Run collection**, and keep the default order.
+   Each request has assertions on the status and the body, and the results show which ones passed.
+4. To try one request by hand, open it and choose **Send**. Run **Register - success** first: it creates the account that the login requests use.
+
+Each run creates new email addresses, so the collection can run again without restarting the app.
+The base URL is the collection variable `baseUrl`, `http://localhost:8080` by default.
+
+### Automated tests
+
 `AuthControllerIntegrationTest` starts the full application against H2 and calls the endpoints through MockMvc.
 It mocks the `Clock` so that the lockout expiry can be tested without waiting.
 
