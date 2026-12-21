@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: login-api
+  datasource:
+    # In-memory H2: data lives only while the application runs.
+    url: jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+
+auth:
+  password:
+    # BCrypt cost factor. 12 is about 250 ms per hash on a modern CPU.
+    bcrypt-strength: 12
+  login-protection:
+    max-failed-attempts: 5
+    lock-duration: 15m

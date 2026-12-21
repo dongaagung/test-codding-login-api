@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Created by a VS Code extension, not part of the project
+.github/modernize/
